@@ -16,6 +16,8 @@ Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Keep the terminal running
 
 ## Study
 
+- Open [Cheat sheets](http://127.0.0.1:5173/cheat-sheets) in the sidebar to compare nine sorting algorithms, their time and space costs, stability and how they work. Select a sort and try the same input across methods. These examples are ungraded and leave lesson progress unchanged. Use **Print sheet** for a clean reference. The other tabs cover data structures, graphs, Big O and a searchable overview of all lessons.
+
 - Start in the [Complexity lab](http://127.0.0.1:5173/learn/complexity-lab/notes) under Algorithm Analysis. Toggle growth curves and compare n with 2n. In the visualizer choose one of seven experiments, enter n from 1 through 16, predict the number of ticks, then step through the code. **Recursion tree** shows all calls made so far alongside the much smaller set of live calls. Ticks count operations. Playback speed has no bearing on running time.
 - In [Red-black trees](http://127.0.0.1:5173/learn/red-black/visualizer), try `1 4 2 3 -1` or jump to a specific repair and rewind. Positive keys insert, negative keys remove. **Check colors** opens the separate complete-tree validation exercise.
 - In Practice, **Guided** offers hints in stages. **Independent** hides hints and asks for a draft before showing the Python reference. The mode is remembered per lesson. Only checked graded answers affect accuracy.

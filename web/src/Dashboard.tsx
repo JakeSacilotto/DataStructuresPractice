@@ -297,6 +297,11 @@ export function Topic() {
         <BookmarkButton id={t.id} />
       </header>
       <p>{t.intro}</p>
+      {t.id === "sorting" && (
+        <Link className="back" to="/cheat-sheets">
+          Compare sorting algorithms on one sheet <ArrowRight />
+        </Link>
+      )}
       {sources
         .slice(1)
         .sort((a, b) => Number(b === track) - Number(a === track))

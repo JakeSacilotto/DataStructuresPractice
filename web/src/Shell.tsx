@@ -8,6 +8,7 @@ import {
   PanelLeft,
   X,
   LayoutDashboard,
+  NotebookTabs,
   SquarePen,
   ArrowUpRight,
   Keyboard,
@@ -16,6 +17,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
 import { topics } from "./content/catalog"
+import { sheets, sorts } from "./content/sheets"
 import { activeLesson } from "./content/lessons"
 import { useStudy } from "./storage"
 
@@ -60,14 +62,26 @@ export function Modal({
 function SearchBox({ close }: { close: () => void }) {
   const [query, set] = useState("")
   const nav = useNavigate()
-  const entries = topics.flatMap((t) => [
-    { name: t.name, detail: "Topic guide", url: "/topics/" + t.id },
-    ...t.concepts.map((c, i) => ({
-      name: c.name,
-      detail: t.name,
-      url: c.lesson ? "/learn/" + c.lesson + "/notes" : "/topics/" + t.id + "#c" + i,
+  const entries = [
+    ...topics.flatMap((t) => [
+      { name: t.name, detail: "Topic guide", url: "/topics/" + t.id },
+      ...t.concepts.map((c, i) => ({
+        name: c.name,
+        detail: t.name,
+        url: c.lesson ? "/learn/" + c.lesson + "/notes" : "/topics/" + t.id + "#c" + i,
+      })),
+    ]),
+    ...sheets.map(({ name, id }) => ({
+      name,
+      detail: "Cheat sheets",
+      url: "/cheat-sheets/" + id,
     })),
-  ])
+    ...sorts.map(({ name, id }) => ({
+      name,
+      detail: "Sorting cheat sheet",
+      url: "/cheat-sheets/sorting#" + id,
+    })),
+  ]
   const matches = entries.filter((e) =>
     (e.name + " " + e.detail).toLowerCase().includes(query.toLowerCase().trim()),
   )
@@ -182,6 +196,10 @@ export function Shell({ children }: { children: ReactNode }) {
           <NavLink to={"/learn/" + lesson.id + "/practice"}>
             <SquarePen />
             Practice
+          </NavLink>
+          <NavLink to="/cheat-sheets">
+            <NotebookTabs />
+            Cheat sheets
           </NavLink>
           <NavLink to="/bookmarks">
             <Bookmark />

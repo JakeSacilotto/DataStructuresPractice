@@ -3,11 +3,7 @@ import { ChevronLeft, ChevronRight, Play, Pause, RotateCcw } from "lucide-react"
 import { useLesson } from "./storage"
 export function Playback({ step, last }: { step: number; last: number }) {
   const { progress: p, save } = useLesson()
-  const [playing, play] = useState(false)
-  const [speed, setSpeed] = useState(1)
-  function move(n: number, automatic = false) {
-    const target = Math.max(0, Math.min(n, last))
-    if (!automatic || target === last) play(false)
+  function recordStep(target: number) {
     save(
       {
         step: target,
@@ -17,6 +13,25 @@ export function Playback({ step, last }: { step: number; last: number }) {
       },
       true,
     )
+  }
+  return <TraceControls step={step} last={last} onStep={recordStep} />
+}
+
+export function TraceControls({
+  step,
+  last,
+  onStep,
+}: {
+  step: number
+  last: number
+  onStep: (step: number) => void
+}) {
+  const [playing, play] = useState(false)
+  const [speed, setSpeed] = useState(1)
+  function move(n: number, automatic = false) {
+    const target = Math.max(0, Math.min(n, last))
+    if (!automatic || target === last) play(false)
+    onStep(target)
   }
   function toggle() {
     if (!last) return
